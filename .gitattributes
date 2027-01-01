@@ -1,0 +1,15 @@
+* text=auto eol=lf
+*.bat -text
+*.cmd -text
+*.dll binary
+*.ttf binary
+*.woff2 binary
+
+# Preserve source bytes for files read by code fingerprint checks.
+bot.py -text
+assist.py -text
+config.py -text
+engine/learning/backtest.py -text
+engine/learning/CRITERIA-8.md -text
+engine/learning/ledger.py -text
+engine/learning/train_entry_model.py -text

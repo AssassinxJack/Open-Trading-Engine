@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Open Trading Engine · Settings</title>
+<style>
+:root{color-scheme:dark;--sans:"Segoe UI Variable Display","Segoe UI Variable Text","SF Pro Display",-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",Arial,sans-serif;
+  --g-edge-hi:rgba(255,255,255,.2);--bg:#101113;--panel:#17181b;--panel2:#202226;--text:#ededef;--muted:#a6a9b0;--soft:#a6a9b0;--line:rgba(255,255,255,.09);--ok:#4cc38a;--bad:#f0716f;--warn:#e3ae45;--accent:#7db9e3;font-size:120%}
+*{box-sizing:border-box}html,body{background:var(--bg);color:var(--text)}
+body{position:relative;isolation:isolate;margin:0;font:18px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;flex-wrap:wrap;background:var(--panel);border-bottom:1px solid var(--line)}
+h1{display:flex;align-items:center;margin:0;font:600 20px/1.3 var(--sans);white-space:pre}.engine-home{color:inherit;text-decoration:none}.logo{width:26px;height:26px;margin-right:8px;object-fit:contain}
+a{color:var(--muted)}.muted,small{color:var(--muted)}main{padding:14px 20px 26px}
+.card{margin-bottom:14px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+button,input,select,textarea{font-family:inherit}input{padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font:inherit}
+table{width:100%;border-collapse:collapse;font-size:16px}th{padding:6px;border-bottom:1px solid var(--line);color:var(--muted);font-size:14px;font-weight:600;text-align:left;white-space:nowrap}td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.states{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}.states button{min-height:36px;padding:6px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text);font-size:14px;cursor:pointer}.states button.on{border-color:var(--accent);background:var(--panel2);color:#fff}
+:is(a,button,input,select,summary):focus-visible{outline:2px solid var(--accent);outline-offset:2px}.neg{color:var(--bad)}.pos{color:var(--ok)}
+@media(max-width:900px){main{padding:12px 16px}}
+h2{margin:0 0 8px;font:600 18px/1.3 var(--sans)}
+.ds-page input{min-width:0;max-width:100%}
+#shown ol{list-style:none;margin:10px 0;padding:0}
+#shown li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 0;border-top:1px solid var(--line)}
+#shown li b{flex:1 1 220px}#shown li.off b{opacity:.5}
+#log td{overflow-wrap:anywhere}
+@media(max-width:700px){#log tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}#log td{display:inline;border:0!important;padding:0 6px 0 0}table:has(#log) thead{display:none}}
+#all>details{scroll-margin-top:84px}#shown summary{cursor:pointer}#find{width:min(420px,100%)}#say:empty{display:none}
+</style>
+<style>/* the same on every page: a page opens as the next tab and the header stands still */
+@view-transition{navigation:auto}::view-transition{pointer-events:none}::view-transition-group(*){animation-duration:.18s}
+html{scrollbar-width:thin}@media(min-width:761px){html{scrollbar-gutter:stable}body>header h1{height:40px;font:600 20px/1.3 var(--sans)}}body>header .desk-menu a{}body>header{view-transition-name:desk-header;gap:8px 12px;min-height:64px;padding:10px 18px;box-sizing:border-box}body>header h1{display:flex;align-items:center;gap:8px;margin:0}body>header h1 .logo{margin:0 8px 0 0}body>header .engine-home{display:inline-flex;align-items:center;min-height:0}body>header .ver{margin:0;vertical-align:baseline;position:static}@media(max-width:760px){body>header{view-transition-name:none;gap:6px;padding:8px 12px}.desk-menu{view-transition-name:desk-menu}}   /* a phone: the menu lies at the bottom, above the page */</style>
+<link rel="expect" href="#desk-ready" blocking="render">
+</head>
+<body>
+<header><h1><a class="engine-home" href="/" aria-label="Open Trading Engine home"><!--logo-->Open Trading Engine</a> · Settings</h1><span style="flex:1"></span><nav class="desk-menu" aria-label="Main menu"><a href="/">Home</a> <a href="/trading">Trading</a> <a href="/strategies">Strategies</a> <a href="/training">Training</a> <a href="/settings">Settings</a></nav></header>
+<main class="ds-page">
+<div class="card"><label for="find">Search the settings</label> <input id="find" type="search" placeholder="For example: stop, drift, refresh"> <span id="found" role="status"></span><p style="margin:10px 0 0">Display settings take effect on refresh. Model and strategy settings take effect with the next training round. <a href="#strategy">Open Strategy Engine</a> or <a href="/training#computers">manage training workers</a>.</p><p id="say" class="ds-said" role="status"></p></div>
+<section class="card" aria-labelledby="portable-title">
+  <h2 id="portable-title">Portable settings</h2>
+  <p>Move dashboard preferences, built-in strategy filters and next-round choices to another installation. Check the changes before applying a file.</p>
+  <p><button class="btn" type="button" data-share-settings>Share what worked</button></p>
+  <div id="portable-local" hidden>
+    <p><button class="btn" type="button" id="portable-export">Download settings</button></p>
+    <label for="portable-file">Open settings file</label> <input type="file" id="portable-file" accept=".json,application/json">
+    <button class="btn" type="button" id="portable-check" disabled>Check file</button>
+    <p role="status" id="portable-status"></p>
+    <div id="portable-review" hidden>
+      <h3>Changes to apply</h3>
+      <ul id="portable-changes" class="ds-list"></ul>
+      <p id="portable-consent" hidden><label><input id="portable-confirm-claude" type="checkbox"> I agree to send this data to Anthropic during training.</label></p>
+      <button class="btn" type="button" id="portable-apply" disabled>Apply these settings</button>
+    </div>
+  </div>
+</section>
+<div id="all"></div>
+<div class="card" id="devices"><h2>Changes from other devices</h2><p id="pin-state" role="status">Reading…</p>
+<form id="pin-form" class="ds-row" hidden><label for="pin-new">New PIN, at least 6 digits</label><input id="pin-new" type="password" inputmode="numeric" autocomplete="new-password" maxlength="32"><input id="pin-again" type="password" inputmode="numeric" autocomplete="new-password" maxlength="32" aria-label="The same PIN again" placeholder="The same PIN again"><button class="btn">Save PIN</button><button type="button" class="btn" id="pin-remove">Remove PIN</button></form>
+<p class="muted">With phone access on, another device sees only the PIN page until it enters the PIN. The dashboard then opens for 15 minutes. Keys, protected links and Live controls stay on this PC. After five wrong tries, other devices must wait. <span id="pin-note"></span></p></div>
+<details class="card" id="shown"><summary><b>Cards per page</b> <span class="muted">· order, show or hide, own titles</span></summary><div class="states" id="pages"></div><ol id="cards"></ol></details>
+<div class="card"><h2>Change log <span class="muted">· last 50</span></h2><p><button type="button" class="btn" id="undo" disabled>No change yet</button></p><table><thead><tr><th>When</th><th>From</th><th>Card</th><th>Setting</th><th>Old → new</th></tr></thead><tbody id="log"><tr><td colspan="5">Reading…</td></tr></tbody></table></div>
+</main>
+<script src="/dashboard-settings.js"></script><i id="desk-ready" hidden></i>
+<script>
+const $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let page = 'demo', data, groups = [];
+const text = v => v===null || v===undefined ? 'default' : typeof v==='object' ? JSON.stringify(v) : String(v);
+function drawCards(){
+  const cards = data.cards[page], saved = data.display[page+'.order'] || [], off = data.token ? '' : ' disabled';
+  document.documentElement.dataset.deskPage = page;
+  // a card moves only among the cards it stands beside; the others open inside an engine or have a fixed place
+  groups = Object.entries(data.movable[page]).map(([name,free])=>[name,[...saved.filter(c=>free.includes(c)), ...free.filter(c=>!saved.includes(c))]]);
+  const moving = groups.flatMap(g=>g[1]);
+  deskRedraw($('pages'), Object.keys(data.cards).map(p=>`<button type="button" data-page="${p}" class="${p===page?'on':''}" aria-pressed="${p===page}">${p[0].toUpperCase()+p.slice(1)}</button>`).join(''));
+  const locked = c => data.always_shown.includes(c), line = (c,i,list) => {
+    const d = data.display[page+'.'+c] || {}, fixed = locked(c), move = (by,sign,word,end) =>
+      `<button type="button" class="btn" data-move="${c}" data-by="${by}" aria-label="Move ${esc(cards[c])} ${word}"${end ? ' disabled' : off}>${sign}</button>`;
+    return `<li class="${d.show===false?'off':''}"><b>${esc(d.title || cards[c])}${d.title ? ` <small class="muted">(${esc(cards[c])})</small>` : ''}</b>${list ? move(-1,'↑','up',!i)+move(1,'↓','down',i===list.length-1) : ''}
+      ${fixed ? '' : `<button type="button" class="btn" data-hide="${c}"${off}>${d.show===false ? 'Show' : 'Hide'}</button>`}<button type="button" class="btn" data-open="${c}">Title and settings</button></li>`;
+  };
+  deskRedraw($('cards'), groups.map(([name,list])=>`<li class="muted">${esc(name)}</li>`+list.map(line).join('')).join('')
+    + [['Shown or hidden only, inside an engine or in a fixed place', c=>!locked(c)], ['Always shown: only the title can change', locked]].map(([name,has])=>{
+      const list = Object.keys(cards).filter(c=>!moving.includes(c) && has(c));
+      return list.length ? `<li class="muted">${name}</li>`+list.map(c=>line(c)).join('') : '';
+    }).join(''));
+}
+// What Undo takes back: the newest change that is not undone yet, by the same rule as the server's (gear_store.undo).
+function undoText(){
+  const rows = data.audit.filter(r=>r.state!=='failed'), done = new Set(rows.map(r=>r.undo_of).filter(Boolean));
+  const last = rows.slice().reverse().find(r=>!r.undo_of && !done.has(r.id) && r.mark!=='action');
+  if(!last) return null;
+  if(last.card==='display') return `Undo: the display of ${last.key.split('.').slice(1).join('.').replaceAll('_',' ')}`;
+  const row = data.rows.find(r=>r.card===last.card && r.key===last.key), old = text(last.old);
+  return ['secret','keys'].includes(row?.type) ? null : `Undo: ${row?.label || last.key} back to ${old.length>40 ? 'its old value' : old}`;
+}
+async function load(answer){   // answer: what the server said to a change; it is shown where the reader is, in the shared bar
+  if(answer) deskNote(answer.message, !answer.ok);
+  if(answer && !answer.ok) return;
+  try{ data = await deskGet(); }catch(e){
+    $('say').textContent = 'The dashboard does not answer. Try again in a minute.';
+    for(const el of document.querySelectorAll('main > *')) el.hidden = !data && !el.contains($('say'));   // nothing to show under it
+    $('say').insertAdjacentHTML('beforeend',' <button type="button" class="btn">Try again</button>'); $('say').lastElementChild.onclick = () => location.reload();
+    return;
+  }
+  $('say').textContent = data.token ? '' : data.why || 'View only.';
+  $('portable-local').hidden = !data.local;
+  const undo = undoText();
+  $('undo').textContent = undo || (data.audit.length ? 'Nothing to undo' : 'No change yet');
+  $('undo').disabled = !data.token || !undo;
+  drawCards();
+  const pin = data.pin;
+  $('pin-state').textContent = (pin.unreadable ? 'The saved PIN cannot be read. Other devices stay out until you set it again.' : pin.set ? 'A PIN is set.' : 'No PIN is set. Other devices stay out.')
+    + (pin.wrong ? ` ${pin.wrong} wrong ${pin.wrong===1?'try':'tries'} since the last right one.` : '') + (data.local ? '' : ' It can be set, changed or removed only on the desk PC itself.');
+  $('pin-form').hidden = !data.local || !data.token;
+  $('pin-remove').disabled = !pin.set && !pin.unreadable;
+  $('log').innerHTML = data.audit.slice().reverse().map(r=>`<tr><td>${esc(new Date(r.ts_ms).toLocaleString())}</td><td>${esc(r.who)}</td><td>${esc(r.card)}</td><td>${esc(r.key)}${r.undo_of?' (undo)':''}${['failed','not confirmed'].includes(r.state) ? ' · '+esc(r.state) : ''}</td><td>${r.mark==='action' ? '' : esc(text(r.old))+' → '}${esc(text(r.new))}</td></tr>`).join('') || '<tr><td colspan="5">No change yet.</td></tr>';
+  if($('all').children.length) return;
+  const names = Object.assign({}, ...Object.values(data.cards));
+  const first = ['strategy','market_data','risk','execution','ai_decision','prediction','forecast','training_device'], place = c => first.indexOf(c)<0 ? first.length : first.indexOf(c);
+  for(const c of [...new Set(data.rows.map(r=>r.card))].sort((a,b)=>place(a)-place(b))){
+    const rows = data.rows.filter(r=>r.card===c), open = rows.filter(r=>r.type!=='text').length, box = document.createElement('details');
+    box.className = 'card';
+    box.innerHTML = `<summary><b>${esc(names[c] || c)}</b> <span class="muted">· ${c==='strategy' ? 'library, import and export, optimization, performance, model selection' : [open && `${open} to change`, rows.length>open && `${rows.length-open} shown only`].filter(Boolean).join(', ')}</span></summary><div></div>`;
+    box.addEventListener('toggle', ()=>{ if(box.open) deskPanel(box.lastElementChild, c, {display:false}); else box.lastElementChild.innerHTML = ''; });
+    box.id = c;
+    box.dataset.words = [names[c] || c, ...rows.map(r=>r.label), c==='strategy' ? 'library import export optimization performance model selection breakout' : ''].join(' ').toLowerCase();
+    $('all').append(box);
+  }
+  openSection();
+}
+function openSection(){
+  const wanted = document.getElementById(location.hash.slice(1));
+  if(wanted?.matches('#all > details')){ wanted.open = true; wanted.scrollIntoView(); }
+}
+window.addEventListener('hashchange', openSection);
+const post = async body => load(await deskSend(body));
+$('find').oninput = () => {
+  const words = $('find').value.trim().toLowerCase().split(/\s+/).filter(Boolean), all = [...$('all').children];
+  for(const box of all) box.hidden = !words.every(w=>box.dataset.words.includes(w));
+  $('found').textContent = words.length ? `${all.filter(box=>!box.hidden).length} of ${all.length} sections` : '';
+};
+$('pages').onclick = e => { const b = e.target.closest('[data-page]'); if(b){ page = b.dataset.page; drawCards(); } };
+$('cards').onclick = e => {
+  const b = e.target.closest('button');
+  if(!b || b.disabled) return;
+  if(b.dataset.move){
+    const list = groups.find(g=>g[1].includes(b.dataset.move))[1], i = list.indexOf(b.dataset.move), to = i+Number(b.dataset.by);
+    [list[i],list[to]] = [list[to],list[i]];
+    post({card:'display', key:page+'.order', value:groups.flatMap(g=>g[1])});
+  }else if(b.dataset.hide){
+    const key = page+'.'+b.dataset.hide, d = {...data.display[key]};
+    if(d.show===false) delete d.show; else d.show = false;
+    post({card:'display', key, value:d});
+  }
+};
+$('pin-note').textContent = deskPinNote;
+$('pin-form').onsubmit = async e => {
+  e.preventDefault();
+  const pin = $('pin-new').value, again = $('pin-again').value;
+  $('pin-new').value = $('pin-again').value = '';
+  if(!pin) return deskNote('Type a PIN first, at least 6 digits.', true);
+  if(pin!==again) return deskNote('The two PINs are not the same. Nothing was saved.', true);
+  load(await deskSend({pin}, '/api/settings/pin'));
+};
+$('pin-remove').onclick = async () => { if(confirm('Remove the PIN? Other devices can then no longer open the pages.')) load(await deskSend({remove:true}, '/api/settings/pin')); };
+$('undo').onclick = () => post({undo:true});
+const portableUrl = '/api/settings/portable';
+let pendingProfile;
+function clearPortablePreview(){
+  pendingProfile = undefined;
+  $('portable-status').textContent = '';
+  $('portable-review').hidden = true;
+  $('portable-consent').hidden = true;
+  $('portable-confirm-claude').checked = false;
+  $('portable-apply').disabled = true;
+}
+$('portable-confirm-claude').onchange = e => { $('portable-apply').disabled = !e.target.checked; };
+$('portable-file').onchange = () => {
+  clearPortablePreview();
+  $('portable-check').disabled = !$('portable-file').files.length;
+};
+$('portable-export').onclick = async () => {
+  try {
+    const response = await fetch(portableUrl, {cache:'no-store'});
+    if(!response.ok) throw new Error((await response.json()).message);
+    const anchor = document.createElement('a');
+    anchor.href = URL.createObjectURL(await response.blob());
+    anchor.download = 'open-trading-engine-settings.json';
+    anchor.click();
+    setTimeout(() => URL.revokeObjectURL(anchor.href), 10000);
+  } catch(error) {
+    $('portable-status').textContent = error.message || 'Could not download settings.';
+  }
+};
+$('portable-check').onclick = async () => {
+  clearPortablePreview();
+  const input = $('portable-file'), file = input.files[0];
+  if(!file || file.size > 63000) {
+    $('portable-status').textContent = 'Choose a JSON settings file under 63 KB.';
+    return;
+  }
+  $('portable-check').disabled = true;
+  try {
+    let profile;
+    try { profile = JSON.parse((await file.text()).replace(/^\uFEFF/, '')); }
+    catch { throw new Error('The file is not valid JSON.'); }
+    const result = await deskSend({profile}, portableUrl);
+    if(input.files[0] !== file) return;
+    if(!result.ok) throw new Error(result.message);
+    const list = $('portable-changes');
+    list.replaceChildren(...result.changes.map(([name, old, value]) => {
+      const item = document.createElement('li');
+      item.textContent = name === 'Claude ideas' && result.claude_notice ? result.claude_notice :
+        name + ' · ' + text(old) + ' → ' + text(value);
+      return item;
+    }));
+    $('portable-status').textContent = result.changes.length ?
+      'File checked. Review the changes below. Training choices apply from the next round.' : 'These settings are already in use.';
+    $('portable-review').hidden = !result.changes.length;
+    $('portable-consent').hidden = !result.claude_notice;
+    $('portable-apply').disabled = !result.changes.length || !!result.claude_notice;
+    pendingProfile = {profile, preview:result.preview};
+  } catch(error) {
+    if(input.files[0] === file) $('portable-status').textContent = error.message;
+  } finally {
+    $('portable-check').disabled = !input.files.length;
+  }
+};
+$('portable-apply').onclick = async () => {
+  if(!pendingProfile || $('portable-apply').disabled) return;
+  const payload = {...pendingProfile, confirm_claude:$('portable-confirm-claude').checked};
+  clearPortablePreview();
+  const result = await deskSend(payload, portableUrl);
+  $('portable-status').textContent = result.message;
+  if(result.ok) {
+    await load();
+    for (const section of $('all').querySelectorAll('details.card[open]')) {
+      await deskPanel(section.lastElementChild, section.id, {display:false});
+    }
+  }
+};
+document.addEventListener('close', e => { if(e.target.matches?.('.ds-side')) load(); }, true);
+load();
+</script>
+</body>
+</html>

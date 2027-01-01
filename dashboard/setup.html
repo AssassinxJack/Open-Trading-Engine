@@ -1,0 +1,103 @@
+<main class="ds-page">
+<style>.steps{display:grid;gap:14px;max-width:1000px;margin:0 auto}.steps .card{margin:0}.steps h2{font-size:20px}.steps p{margin:8px 0}.steps ol{margin:8px 0;padding-left:22px}.steps progress{width:100%;accent-color:var(--accent)}.say{font-weight:600}.say[data-good]{color:var(--ok)}.say[data-bad]{color:var(--warn)}.say:empty{display:none}</style>
+<div class="steps">
+<section class="card"><h2>First setup</h2>
+<p>Everything on this page is optional and can be done later. The icon beside the clock opens it again. Live is off, and nothing here starts it.</p><p class="say" id="wrong" role="status" data-bad></p></section>
+
+<section class="card"><h2>1. Public data</h2><p class="say" id="data-now" role="status">Reading…</p><progress id="data-share" aria-label="Progress" hidden></progress>
+<p>A training learns from the public history of Binance futures and about twenty other free public sources. No key or account is needed.</p>
+<p>Spot history is not part of this version's download. Training works without it, and the report lists missing inputs.</p>
+<p id="data-size"></p>
+<p>The download can take many hours and works at the lowest priority. After a restart of this PC, press the button again: it goes on where it was. When it is ready a training can start by itself. Pause that on the <a href="/training">Training page</a>.</p>
+<p id="costs"></p>
+<p><button type="button" class="btn" id="data-get" disabled>Get market history</button></p></section>
+
+<section class="card"><h2>2. Demo</h2><p class="say" id="demo-now" role="status">Reading…</p>
+<p>Demo trades on paper with OKX's public live prices. It needs no key and can never place an order.</p>
+<p><button type="button" class="btn" id="demo-start" disabled>Start Demo</button> <a class="btn" href="/training">Open Training</a></p></section>
+
+<section class="card"><h2>3. Connect OKX (optional)</h2>
+<p>Only needed for real trading. Connecting does not start Live. Real trading can lose all your money.</p>
+<ol><li>Make an API key at OKX, where you have your account: <a href="https://my.okx.com/account/my-api" target="_blank" rel="noreferrer">Europe</a>, <a href="https://app.okx.com/account/my-api" target="_blank" rel="noreferrer">US and Australia</a> or <a href="https://www.okx.com/account/my-api" target="_blank" rel="noreferrer">other countries</a>.</li>
+<li>Allow <b>Read</b> and <b>Trade</b>. Never allow <b>Withdraw</b>.</li>
+<li>Put your own internet address (IP) on the key. OKX then refuses it from anywhere else. Without an address OKX lets an unused key expire after 14 days.</li>
+<li>Choose the same region here: <span class="states" id="region"><button type="button" data-url="https://eea.okx.com">Europe</button><button type="button" data-url="https://us.okx.com">US and Australia</button><button type="button" data-url="https://openapi.okx.com">Other countries</button></span></li>
+<li>Paste the three parts, press Save, then Test.</li></ol>
+<p>The engine was made for the futures of OKX Europe. Test works in every region, but trading outside Europe was never tried.</p>
+<div id="okx"></div>
+<p><button type="button" class="btn" id="okx-test" disabled>Test the key</button></p><p class="say" id="okx-said" role="status"></p>
+<p class="muted">The key is written only to the settings file in this folder, as readable text. So anyone who can use your Windows account can read it. It goes only to OKX, when you press Test or start Live yourself.</p></section>
+
+<section class="card"><h2>4. Phone or another PC (optional)</h2><p class="say" id="phone-now" role="status">Reading…</p>
+<p>When this is on, another device on your home network can open the pages with your PIN, for 15 minutes each time. Before entering the PIN, it sees only the PIN page. Keys and Live can only be changed on this PC. The connection is not encrypted, so never open this port to the internet. Windows may ask about the network: allow private networks only.</p>
+<p><a class="btn" href="/settings#devices">Set a PIN</a> <button type="button" class="btn" id="phone-turn" disabled>Turn on</button></p></section>
+
+<section class="card"><p><button type="button" class="btn" id="done" disabled>Open the dashboard</button></p></section>
+</div>
+</main>
+<script src="/dashboard-settings.js"></script><i id="desk-ready" hidden></i>
+<script>
+const $ = id => document.getElementById(id), gb = n => Number(n).toLocaleString('en-US')+' GB';
+const KEYS = ['okx_live.key','okx_live.base_url'];
+let now, mine = false;
+const say = (id, text, good) => { const el = $(id); if(el.textContent!==text) el.textContent = text; el.toggleAttribute('data-good', good===true); el.toggleAttribute('data-bad', good===false); };
+const panel = () => deskPanel($('okx'), 'market_data', {display:false, only:KEYS});
+async function region(){
+  const j = await deskGet('market_data'), at = j.rows.find(r=>r.key==='okx_live.base_url')?.value;
+  mine = !!j.token && j.local;
+  $('region').querySelectorAll('button').forEach(b=>{ b.disabled = !mine; b.classList.toggle('on', b.dataset.url===at); b.setAttribute('aria-pressed', b.dataset.url===at); });
+}
+function draw(){
+  const j = now.job, runs = j.state==='running', here = now.here, some = here.coins || here.others || now.candles;
+  const room = now.kept_free_gb+Math.max(1, now.history_gb-here.gb), fits = now.free_gb>=room;
+  const whole = here.coins && now.candles && now.first && !now.first.wrong;
+  const has = [here.coins ? `1-minute futures candles of ${here.coins} coins up to ${new Date(here.newest_ms).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}` : '', here.others ? `files of ${here.others} other sources` : '', now.candles ? "Bitcoin's month files" : ''].filter(Boolean);
+  const ended = whole ? 'The first download ended without a fault.' : now.first ? `The first download ended, but ${now.first.wrong || 'some'} parts are missing. Press the button to try those again.` : 'The first download has not ended on this PC.';
+  say('data-now', runs ? 'Downloading. '+(j.said || '') : some ? `Here now: ${has.join(', ')}. ${ended}${j.state && j.state!=='done' ? ' '+(j.said || '') : ''}` : j.state ? 'There is no market history yet. '+(j.said || '') : 'There is no market history yet.', runs ? undefined : !!whole);
+  $('data-size').textContent = `The whole history is about ${gb(now.history_gb)} in ${now.folder}. The engine always leaves ${gb(now.kept_free_gb)} free, so that disk now needs about ${gb(room)} free. It has ${gb(now.free_gb)}${fits ? '.' : ', which is not enough.'}`;
+  $('data-get').disabled = !mine || runs || !!now.refused || !fits;
+  $('data-get').textContent = whole ? 'Get what is new' : j.state ? 'Go on with the download' : 'Get market history';
+  say('costs', now.costs);
+  say('demo-now', now.demo ? 'Demo runs.' : now.model ? 'Demo is off. There is a model for it.' : 'No model yet, run a training first.', now.demo ? true : now.model ? undefined : false);
+  $('demo-start').disabled = !mine || now.demo || !now.model;
+  $('okx-test').disabled = !mine;
+  const p = now.phone, turned = p.on && p.pin;
+  say('phone-now', (turned ? 'On: devices on your home network can open this page with the PIN.' : 'Off: only this PC can open this page.')
+    + (turned!==p.now ? ' This counts from the next start: icon beside the clock, Restart dashboard.' : '') + (p.pin ? '' : ' Set a PIN first.'));
+  $('phone-turn').textContent = turned ? 'Turn off' : 'Turn on'; $('phone-turn').disabled = !mine || !p.pin;
+  $('done').disabled = !now;
+}
+let timer;
+async function look(){
+  clearTimeout(timer);
+  try{
+    const r = await fetch('/api/setup', {cache:'no-store'}), j = await r.json();
+    if(!r.ok) throw new Error(j.message || 'HTTP '+r.status);
+    now = j; $('wrong').textContent = mine ? '' : 'View only here: the setup is done on the PC itself, with the Start file.'; draw();
+  }catch(e){ $('wrong').textContent = `This page could not be refreshed: ${e.message}. Trying again.`; }
+  timer = setTimeout(look, now?.job.state==='running' ? 3000 : 10000);
+}
+async function press(body, url='/api/settings/action'){
+  const r = await deskSend(body, url);
+  deskNote(r.message, !r.ok);
+  await look();
+  return r;
+}
+$('data-get').onclick = () => { if(confirm(`Get the market history? It can take many hours and about ${gb(now.history_gb)}. It asks only public addresses.`)) press({card:'market_data', action:'data_job', what:'download', source:'first'}); };
+$('demo-start').onclick = () => press({env:'demo'}, '/api/bot/start');
+$('region').onclick = async e => {
+  const b = e.target.closest('button'); if(!b || b.disabled) return;
+  await press({card:'market_data', key:'okx_live.base_url', value:b.dataset.url}, '/api/settings');
+  await panel(); await region();
+};
+$('okx-test').onclick = async () => {
+  say('okx-said', 'Asking OKX…');
+  const r = await deskSend({card:'first_start', action:'test_key'}, '/api/settings/action');
+  say('okx-said', r.message, r.ok);
+};
+$('phone-turn').onclick = () => press({card:'first_start', action:'phone', on:!(now.phone.on && now.phone.pin)});
+$('done').onclick = async () => { if(!mine || (await press({card:'first_start', action:'ready'})).ok) location.href = '/'; };
+region().catch(()=>{}).then(()=>{ panel(); look(); });
+</script>
+</body>
+</html>

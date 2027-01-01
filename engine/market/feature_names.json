@@ -1,0 +1,414 @@
+{
+ "btc": [
+  "btc_usd",
+  "btc_ret_1h_pct",
+  "btc_ret_4h_pct",
+  "btc_ret_24h_pct",
+  "btc_ret_7d_pct",
+  "btc_ret_30d_pct",
+  "btc_ret_90d_pct",
+  "btc_ret_365d_pct",
+  "btc_vol_24h_pct",
+  "btc_vol_30d_pct",
+  "btc_ma_dist_50d_pct",
+  "btc_ma_dist_200d_pct",
+  "btc_range_pos_90d"
+ ],
+ "eth": [
+  "eth_usd",
+  "eth_ret_1h_pct",
+  "eth_ret_4h_pct",
+  "eth_ret_24h_pct",
+  "eth_ret_7d_pct",
+  "eth_ret_30d_pct",
+  "eth_ret_90d_pct",
+  "eth_ret_365d_pct",
+  "eth_vol_24h_pct",
+  "eth_vol_30d_pct",
+  "eth_ma_dist_50d_pct",
+  "eth_ma_dist_200d_pct",
+  "eth_range_pos_90d"
+ ],
+ "eth_btc": [
+  "eth_btc_24h_pct",
+  "eth_btc_7d_pct",
+  "eth_btc_30d_pct"
+ ],
+ "coinbase": [
+  "cb_premium_1h_pct",
+  "cb_premium_pct"
+ ],
+ "gold": [
+  "gold",
+  "gold_4h_pct",
+  "gold_24h_pct",
+  "gold_7d_pct",
+  "gold_30d_pct",
+  "gold_90d_pct",
+  "gold_ma_dist_1000h_pct"
+ ],
+ "silver": [
+  "silver",
+  "silver_4h_pct",
+  "silver_24h_pct",
+  "silver_7d_pct",
+  "silver_30d_pct",
+  "silver_90d_pct",
+  "silver_ma_dist_1000h_pct"
+ ],
+ "spx": [
+  "spx",
+  "spx_4h_pct",
+  "spx_24h_pct",
+  "spx_7d_pct",
+  "spx_30d_pct",
+  "spx_90d_pct",
+  "spx_ma_dist_1000h_pct"
+ ],
+ "ndx": [
+  "ndx",
+  "ndx_4h_pct",
+  "ndx_24h_pct",
+  "ndx_7d_pct",
+  "ndx_30d_pct",
+  "ndx_90d_pct",
+  "ndx_ma_dist_1000h_pct"
+ ],
+ "nasdaq": [
+  "nasdaq",
+  "nasdaq_1d_pct",
+  "nasdaq_5d_pct",
+  "nasdaq_20d_pct"
+ ],
+ "dow": [
+  "dow",
+  "dow_5d_pct",
+  "dow_20d_pct"
+ ],
+ "russell": [
+  "russell",
+  "russell_5d_pct",
+  "russell_20d_pct"
+ ],
+ "vix": [
+  "vix",
+  "vix_1d_chg",
+  "vix_5d_chg",
+  "vix_20d_chg",
+  "vix_rank_1y"
+ ],
+ "dxy": [
+  "dxy",
+  "dxy_1d_pct",
+  "dxy_5d_pct",
+  "dxy_20d_pct"
+ ],
+ "dollar_broad": [
+  "dollar_broad",
+  "dollar_broad_20d_pct",
+  "dollar_broad_90d_pct"
+ ],
+ "currencies": [
+  "usdjpy_5d_pct",
+  "usdjpy_20d_pct",
+  "usdcny_5d_pct",
+  "usdcny_20d_pct",
+  "eurusd_5d_pct",
+  "eurusd_20d_pct"
+ ],
+ "rates": [
+  "us10y",
+  "us2y",
+  "us3m",
+  "curve_10y_2y",
+  "curve_10y_3m",
+  "us10y_5d_chg",
+  "us10y_20d_chg",
+  "us2y_5d_chg",
+  "us2y_20d_chg"
+ ],
+ "fed_funds": [
+  "fed_funds",
+  "fed_funds_30d_chg",
+  "fed_funds_180d_chg"
+ ],
+ "bonds": [
+  "tlt",
+  "tlt_5d_pct",
+  "tlt_20d_pct"
+ ],
+ "oil": [
+  "oil",
+  "oil_5d_pct",
+  "oil_20d_pct"
+ ],
+ "raw_goods": [
+  "copper_90d_pct",
+  "gas_90d_pct"
+ ],
+ "m2_us": [
+  "us_m2",
+  "us_m2_yoy_pct",
+  "us_m2_3m_pct_a_year",
+  "us_m2_month_age_d"
+ ],
+ "m2_europe": [
+  "ea_m2_yoy_pct",
+  "ea_m2_3m_pct"
+ ],
+ "m2_china": [
+  "cn_m2_yoy_pct",
+  "cn_m2_3m_pct"
+ ],
+ "m2_japan": [
+  "jp_m2_yoy_pct",
+  "jp_m2_3m_pct"
+ ],
+ "jobs": [
+  "jobs_change_k",
+  "jobs_surprise",
+  "jobs_3m_avg_k",
+  "unemployment_pct",
+  "unemployment_surprise",
+  "unemployment_12m_chg",
+  "wages_mom_pct"
+ ],
+ "inflation": [
+  "cpi_mom_pct",
+  "cpi_surprise",
+  "cpi_core_mom_pct",
+  "cpi_core_surprise",
+  "cpi_yoy_pct",
+  "cpi_core_yoy_pct"
+ ],
+ "calendar": [
+  "hours_to_usd_event",
+  "hours_since_usd_event",
+  "usd_events_next_24h",
+  "hours_to_fomc",
+  "hours_since_fomc",
+  "hours_since_cpi",
+  "hours_since_jobs",
+  "days_to_us_holiday",
+  "hour_utc",
+  "weekday",
+  "hour_new_york"
+ ],
+ "crypto_cap": [
+  "total_mcap_usd",
+  "btc_dom_pct",
+  "eth_dom_pct",
+  "crypto_volume_to_cap",
+  "total_mcap_1d_pct",
+  "total_mcap_7d_pct",
+  "total_mcap_30d_pct",
+  "alt_mcap_7d_pct",
+  "alt_mcap_30d_pct",
+  "btc_dom_7d_chg",
+  "btc_dom_30d_chg"
+ ],
+ "stablecoins": [
+  "stable_usd",
+  "stable_7d_pct",
+  "stable_30d_pct"
+ ],
+ "chain_btc": [
+  "btc_active_addr",
+  "btc_mvrv",
+  "btc_fees_coins",
+  "btc_exch_net_cum_usd",
+  "btc_exch_net_1d_musd",
+  "btc_exch_net_7d_musd",
+  "btc_active_7d_avg_30d_pct",
+  "btc_tx_7d_avg_30d_pct",
+  "btc_exch_supply_30d_pct",
+  "btc_hash_rate",
+  "btc_hash_7d_avg_30d_pct"
+ ],
+ "chain_eth": [
+  "eth_active_addr",
+  "eth_mvrv",
+  "eth_fees_coins",
+  "eth_exch_net_cum_usd",
+  "eth_exch_net_1d_musd",
+  "eth_exch_net_7d_musd",
+  "eth_active_7d_avg_30d_pct",
+  "eth_tx_7d_avg_30d_pct",
+  "eth_exch_supply_30d_pct"
+ ],
+ "etf_btc": [
+  "etf_btc_cum_musd",
+  "etf_btc_1d_musd",
+  "etf_btc_5d_musd",
+  "etf_btc_20d_musd"
+ ],
+ "etf_eth": [
+  "etf_eth_cum_musd",
+  "etf_eth_1d_musd",
+  "etf_eth_5d_musd",
+  "etf_eth_20d_musd"
+ ],
+ "etf_trade": [
+  "ibit_volume_musd",
+  "ibit_volume_ratio_20d",
+  "etha_volume_musd",
+  "etha_volume_ratio_20d"
+ ],
+ "gbtc": [
+  "gbtc_usd",
+  "gbtc_usd_5d_pct",
+  "gbtc_usd_20d_pct"
+ ],
+ "ethe": [
+  "ethe_usd",
+  "ethe_usd_5d_pct",
+  "ethe_usd_20d_pct"
+ ],
+ "feargreed": [
+  "fng",
+  "fng_30d_avg",
+  "fng_1d_chg",
+  "fng_7d_chg"
+ ],
+ "dvol_btc": [
+  "btc_dvol",
+  "btc_dvol_1d_chg",
+  "btc_dvol_7d_chg"
+ ],
+ "dvol_eth": [
+  "eth_dvol",
+  "eth_dvol_1d_chg",
+  "eth_dvol_7d_chg"
+ ],
+ "options": [
+  "opt_btc_put_call_oi",
+  "opt_btc_put_call_volume",
+  "opt_btc_atm_iv",
+  "opt_btc_skew_iv",
+  "opt_eth_put_call_oi",
+  "opt_eth_put_call_volume",
+  "opt_eth_atm_iv",
+  "opt_eth_skew_iv"
+ ],
+ "exchange_oi": [
+  "cme_oi_musd",
+  "cme_to_binance_oi",
+  "cme_oi_7d_pct"
+ ],
+ "whales": [
+  "whale_btc_net_cum_usd",
+  "whale_btc_net_24h_musd",
+  "whale_btc_net_7d_musd",
+  "whale_eth_net_24h_musd",
+  "whale_eth_net_7d_musd",
+  "whale_stable_net_24h_musd",
+  "whale_stable_net_7d_musd",
+  "whale_stable_minted_7d_musd",
+  "whale_posts_24h"
+ ],
+ "news": [
+  "news_crypto_share_24h_pct",
+  "news_crypto_share_to_week",
+  "news_crypto_1h",
+  "news_crypto_tone_24h",
+  "news_econ_tone_24h",
+  "news_econ_tone_to_week",
+  "news_rates_share_24h_pct",
+  "news_rates_tone_24h"
+ ],
+ "forced": [
+  "forced_long_1h_musd",
+  "forced_long_24h_musd",
+  "forced_short_1h_musd",
+  "forced_short_24h_musd"
+ ],
+ "margin": [
+  "btc_margin_long_short_ln",
+  "btc_margin_long_short_7d_chg",
+  "btc_margin_longs_7d_pct",
+  "eth_margin_long_short_ln",
+  "eth_margin_long_short_7d_chg",
+  "eth_margin_longs_7d_pct"
+ ],
+ "candles": [
+  "ret_1h_pct",
+  "ret_4h_pct",
+  "ret_12h_pct",
+  "ret_24h_pct",
+  "ret_3d_pct",
+  "ret_7d_pct",
+  "ret_30d_pct",
+  "rel_btc_24h_pct",
+  "rel_btc_7d_pct",
+  "rel_btc_30d_pct",
+  "ma_dist_24h_pct",
+  "range_pos_24h",
+  "vol_24h_pct",
+  "ma_dist_7d_pct",
+  "range_pos_7d",
+  "vol_7d_pct",
+  "ma_dist_30d_pct",
+  "range_pos_30d",
+  "vol_30d_pct",
+  "from_high_30d_pct",
+  "from_low_30d_pct",
+  "vol_24h_to_30d",
+  "bar_range_1h_pct",
+  "bar_close_pos_1h",
+  "volume_24h_musd",
+  "volume_1h_ratio",
+  "volume_24h_ratio",
+  "taker_1h",
+  "taker_24h",
+  "taker_7d",
+  "trade_size_ratio_24h",
+  "age_days",
+  "perpetual"
+ ],
+ "premium": [
+  "premium_bps",
+  "premium_24h_bps",
+  "premium_7d_bps"
+ ],
+ "funding": [
+  "funding_8h_bps",
+  "funding_7d_bps"
+ ],
+ "oi": [
+  "oi_musd",
+  "oi_4h_pct",
+  "oi_24h_pct",
+  "oi_7d_pct",
+  "oi_to_volume_24h"
+ ],
+ "crowd": [
+  "crowd_long_short_ln",
+  "crowd_24h_chg",
+  "crowd_7d_avg_ln"
+ ],
+ "top": [
+  "top_accounts_ln",
+  "top_positions_ln",
+  "top_positions_24h_chg"
+ ],
+ "liq": [
+  "liq_long_1d_musd",
+  "liq_short_1d_musd",
+  "liq_1d_to_oi_pct",
+  "liq_long_share_7d"
+ ],
+ "bybit": [
+  "bybit_long",
+  "bybit_long_7d_chg"
+ ],
+ "cap": [
+  "cap_musd"
+ ],
+ "book": [
+  "book_imb_02",
+  "book_imb_1"
+ ],
+ "book_far": [
+  "book_imb_5"
+ ]
+}

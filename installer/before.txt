@@ -1,0 +1,23 @@
+What this setup does
+
+It installs the engine for you only, in one folder that you choose. No administrator is needed.
+
+It downloads about 310 MB now, over HTTPS:
+- Python from python.org
+- the packages from pypi.org, and with them Microsoft's C++ runtime files
+Each download is compared with the hash its source gives. All of it stays in the folder you choose.
+
+Space
+- about 1.5 GB for the program
+- market history is optional. You start that download yourself on the page; it takes about 55 GB, and the engine always leaves 60 GB free. For a training, choose a disk with 115 GB or more free.
+
+What it does not do
+- It asks for no key. Connecting OKX is optional and is done on the page, after the setup.
+- It starts no trading. Live stays off until you start it yourself.
+- It adds nothing to Windows startup, no service, no scheduled task and no firewall rule.
+
+Training runs on this PC. Help from other PCs is not part of this version.
+
+Choose a new or empty folder. This setup does not update an engine that is already installed.
+
+The uninstall removes the shortcuts and the entry in Windows' list of programs. It deletes no folder: the engine, your data and settings.json with an OKX key in it stay until you delete the folder yourself.

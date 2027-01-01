@@ -1,0 +1,24 @@
+name: Bug
+description: Report a problem you can reproduce.
+body:
+  - type: markdown
+    attributes:
+      value: Use fake data. Keep keys, account information, and private logs out of the report.
+  - type: input
+    id: version
+    attributes:
+      label: Engine version and operating system
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened and what did you expect?
+    validations:
+      required: true

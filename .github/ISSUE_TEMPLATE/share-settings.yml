@@ -1,0 +1,63 @@
+name: Settings that worked
+description: Optionally share a setup others can try.
+body:
+  - type: markdown
+    attributes:
+      value: Keep keys, PINs, account IDs, balances, and private trade records out of this form. Use trade counts and optionally aggregate rates.
+  - type: input
+    id: version
+    attributes:
+      label: Engine version
+  - type: input
+    id: strategy
+    attributes:
+      label: Strategy
+    validations:
+      required: true
+  - type: textarea
+    id: settings
+    attributes:
+      label: Settings used
+    validations:
+      required: true
+  - type: input
+    id: coins
+    attributes:
+      label: Coins
+    validations:
+      required: true
+  - type: input
+    id: period
+    attributes:
+      label: Period
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options:
+        - "Demo"
+        - "Live"
+        - "Test"
+    validations:
+      required: true
+  - type: input
+    id: trades
+    attributes:
+      label: Number of trades
+    validations:
+      required: true
+  - type: dropdown
+    id: costs
+    attributes:
+      label: Were trading costs counted?
+      options:
+        - "Yes"
+        - "No"
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Optional results (win rate or average result in basis points)

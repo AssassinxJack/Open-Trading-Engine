@@ -1,0 +1,119 @@
+# Builds Open-Trading-Engine-Setup.exe from the files of one commit and tries it on GitHub's own Windows.
+# A tag like v1.2.3 also puts it under Releases, with its SHA-256. Needs no secret.
+name: Windows setup
+
+on:
+  push:
+    branches: ["**"]
+    paths-ignore: ["docs/**", "*.md"]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  setup:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build
+        run: |
+          $version = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME.Substring(1) } else { '0.0.0' }
+          if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'A release tag looks like v1.2.3' }
+          git checkout-index --all --prefix=build/
+          git checkout-index --all --prefix=no-packages/   # one that fails, for the trial below
+          'no-such-package-of-this-engine==1.0' | Add-Content no-packages\requirements.txt
+          foreach ($made in @('build', 'dist'), @('no-packages', 'no-packages-dist')) {
+            & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Qp "/DVersion=$version" "/DFiles=$PWD\$($made[0])" "/DOut=$PWD\$($made[1])" build\installer\engine.iss
+            if ($LASTEXITCODE) { throw 'The setup was not built' }
+          }
+          $hash = (Get-FileHash dist\Open-Trading-Engine-Setup.exe -Algorithm SHA256).Hash.ToLower()
+          "$hash  Open-Trading-Engine-Setup.exe" | Set-Content dist\Open-Trading-Engine-Setup.exe.sha256
+          "SHA-256 of Open-Trading-Engine-Setup.exe: ``$hash``" | Tee-Object -Append $env:GITHUB_STEP_SUMMARY
+
+      - name: Install, open and uninstall
+        run: |
+          $app = "$env:RUNNER_TEMP\new pc"; $code = "$app\Open-Trading-Engine"; $exe = 'Open-Trading-Engine-Setup.exe'; $new = "dist\$exe"
+          function Invoke-Setup($file, $want, $log, $dir = $app, $why = '.') {
+            $ran = Start-Process $file -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/DIR=`"$dir`"", "/LOG=`"$env:RUNNER_TEMP\$log.txt`"" -Wait -PassThru
+            if ($ran.ExitCode -ne $want) { Get-Content "$env:RUNNER_TEMP\$log.txt" -Tail 60; throw "$log ended with $($ran.ExitCode), not $want" }
+            if (-not (Select-String -Path "$env:RUNNER_TEMP\$log.txt" -Pattern $why -Quiet)) { throw "$log did not say: $why" }
+            "$log ended with $want, as it should"
+          }
+          function Assert-That($so, $what) { if (-not $so) { Get-ChildItem $app, $code -Force | Select-Object -ExpandProperty FullName; throw "Not so: $what" }; "Yes: $what" }
+          function Get-All {   # every file with its hash and every folder, but the uninstaller itself
+            Get-ChildItem $app -Recurse -Force | Where-Object { $_.FullName -notlike "$app\uninstall*" } | ForEach-Object {
+              if ($_.PSIsContainer) { $_.FullName } else { "$($_.FullName) $((Get-FileHash -LiteralPath $_.FullName).Hash)" } }
+          }
+          function Get-Links {
+            Get-ChildItem "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Open Trading Engine" -Name -ErrorAction Ignore
+            Get-ChildItem HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall -Name -ErrorAction Ignore | Where-Object { $_ -like 'OpenTradingEngine*' }
+          }
+
+          Invoke-Setup "no-packages-dist\$exe" 1 install-whose-packages-cannot-be-downloaded "$env:RUNNER_TEMP\unfinished"
+          Assert-That (Test-Path "$env:RUNNER_TEMP\unfinished\Open-Trading-Engine\LICENSE") 'the unfinished folder is left for the user to delete'
+          Invoke-Setup $new 7 install-over-the-unfinished-one "$env:RUNNER_TEMP\unfinished" 'not empty'
+          Remove-Item -Recurse -Force "$env:RUNNER_TEMP\unfinished"   # as the setup says. Its entry in Windows' list stays, and the install below goes on
+          $target = New-Item -ItemType Directory "$env:RUNNER_TEMP\elsewhere"
+          New-Item -ItemType Junction "$env:RUNNER_TEMP\a link" -Target $target | Out-Null
+          Invoke-Setup $new 7 install-through-a-link "$env:RUNNER_TEMP\a link\engine" 'is a link'
+          'mine' | Set-Content "$target\mine.txt"
+          Invoke-Setup $new 7 install-in-a-folder-of-something-else "$target" 'not empty'
+          Assert-That ((Get-ChildItem $target -Name) -eq 'mine.txt') 'the other folder is as it was'
+
+          Invoke-Setup $new 0 install
+          Assert-That ((Get-ChildItem $app -Name | Sort-Object) -join ' ' -eq 'Open-Trading-Engine uninstall') 'nothing but the program is there'
+          Assert-That (@(Get-Links).Count -eq 3) 'two shortcuts and the entry in the list of programs'
+          # the page with the icon beside the clock; without its buttons it asks no other site
+          Start-Process "$code\.venv\Scripts\pythonw.exe" 'dashboard_server.py --no-browser --no-control --console-log --tray' -WorkingDirectory $code
+          foreach ($n in 1..60) { Start-Sleep 1; try { $page = Invoke-WebRequest http://127.0.0.1:8770/setup; break } catch { } }
+          if ($page.Content -notmatch 'First setup') { Get-Content "$code\logs\dashboard_console.log" -Tail 40; throw 'The page did not open' }
+          Invoke-RestMethod http://127.0.0.1:8770/api/setup | ConvertTo-Json
+          Get-Process | Where-Object { $_.Path -like "$code\*" } | Stop-Process -Force; Start-Sleep 3   # so that nothing writes while the files are compared
+
+          '{"okx_live": {"mine": 1}}' | Set-Content "$code\settings.json"
+          New-Item -ItemType Directory "$app\Market-Data", "$code\models\an empty one" -Force | Out-Null; 'mine' | Set-Content "$app\Market-Data\mine.txt"
+          'changed by me' | Set-Content "$code\README.md"
+          $first = Get-All
+          Invoke-Setup $new 7 install-in-a-used-folder $app 'not empty'
+          Invoke-Setup $new 7 second-install "$env:RUNNER_TEMP\second" ([regex]::Escape("Already installed in $app. Uninstall it first"))
+          Assert-That (-not (Test-Path "$env:RUNNER_TEMP\second")) 'the second install made no folder'
+
+          Invoke-Setup "$app\uninstall\unins000.exe" 0 uninstall
+          $other = Compare-Object $first (Get-All)
+          Assert-That (-not $other) "all $($first.Count) files and folders are as they were $($other.InputObject -join ', ')"
+          Assert-That (-not (Get-Links)) 'the shortcuts and the entry are gone'
+          Get-Content "$env:RUNNER_TEMP\uninstall.txt" | Select-String 'are still in'
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: setup
+          path: dist/
+          if-no-files-found: error
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: setup
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: setup
+          path: dist
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist && sha256sum --check *.sha256
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --title "$GITHUB_REF_NAME" \
+            --notes "Download Open-Trading-Engine-Setup.exe and compare its SHA-256 with \`$(cut -c1-64 *.sha256)\`. [How, and what Windows shows](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/docs/install.md)." \
+            Open-Trading-Engine-Setup.exe Open-Trading-Engine-Setup.exe.sha256

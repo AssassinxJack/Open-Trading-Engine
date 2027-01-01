@@ -1,0 +1,18 @@
+name: Idea
+description: Suggest a change to the engine or dashboard.
+body:
+  - type: markdown
+    attributes:
+      value: Keep keys and account details out of the issue.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to do?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What change would help?
+    validations:
+      required: true
