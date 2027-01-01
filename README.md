@@ -56,7 +56,9 @@ Open the repository folder in an AI coding tool and ask it to read [AGENTS.md](A
 
 ## Screenshots
 
-A fresh local setup at 1440 and 390 pixels. Select a picture to open it at full size.
+A fresh local setup at 1440 and 390 pixels.
+
+Select a picture to see the full page.
 
 ### Home
 
@@ -64,7 +66,7 @@ Follow the engine map and see which parts are ready.
 
 | Wide | Phone |
 | --- | --- |
-| <a href="docs/screenshots/home-1440.png"><img src="docs/screenshots/home-1440.png" width="560" alt="Home at 1440 pixels"></a> | <a href="docs/screenshots/home-390.png"><img src="docs/screenshots/home-390.png" width="156" alt="Home at 390 pixels"></a> |
+| <a href="docs/screenshots/home-1440.png"><img src="docs/screenshots/top/home-1440.png" width="560" alt="Home at 1440 pixels"></a> | <a href="docs/screenshots/home-390.png"><img src="docs/screenshots/top/home-390.png" width="156" alt="Home at 390 pixels"></a> |
 
 ### Market Data
 
@@ -72,7 +74,7 @@ Open the Market Data panel on Home to check feeds and available history.
 
 | Wide | Phone |
 | --- | --- |
-| <a href="docs/screenshots/market-data-1440.png"><img src="docs/screenshots/market-data-1440.png" width="560" alt="Market Data at 1440 pixels"></a> | <a href="docs/screenshots/market-data-390.png"><img src="docs/screenshots/market-data-390.png" width="156" alt="Market Data at 390 pixels"></a> |
+| <a href="docs/screenshots/market-data-1440.png"><img src="docs/screenshots/top/market-data-1440.png" width="560" alt="Market Data at 1440 pixels"></a> | <a href="docs/screenshots/market-data-390.png"><img src="docs/screenshots/top/market-data-390.png" width="156" alt="Market Data at 390 pixels"></a> |
 
 ### Trading
 
@@ -80,7 +82,7 @@ Demo starts with play money.
 
 | Wide | Phone |
 | --- | --- |
-| <a href="docs/screenshots/trading-1440.png"><img src="docs/screenshots/trading-1440.png" width="560" alt="Trading at 1440 pixels"></a> | <a href="docs/screenshots/trading-390.png"><img src="docs/screenshots/trading-390.png" width="156" alt="Trading at 390 pixels"></a> |
+| <a href="docs/screenshots/trading-1440.png"><img src="docs/screenshots/top/trading-1440.png" width="560" alt="Trading at 1440 pixels"></a> | <a href="docs/screenshots/trading-390.png"><img src="docs/screenshots/top/trading-390.png" width="156" alt="Trading at 390 pixels"></a> |
 
 ### Strategies
 
@@ -88,7 +90,7 @@ Browse the strategy library and open the import tools.
 
 | Wide | Phone |
 | --- | --- |
-| <a href="docs/screenshots/strategies-1440.png"><img src="docs/screenshots/strategies-1440.png" width="560" alt="Strategies at 1440 pixels"></a> | <a href="docs/screenshots/strategies-390.png"><img src="docs/screenshots/strategies-390.png" width="156" alt="Strategies at 390 pixels"></a> |
+| <a href="docs/screenshots/strategies-1440.png"><img src="docs/screenshots/top/strategies-1440.png" width="560" alt="Strategies at 1440 pixels"></a> | <a href="docs/screenshots/strategies-390.png"><img src="docs/screenshots/top/strategies-390.png" width="156" alt="Strategies at 390 pixels"></a> |
 
 ### Training
 
@@ -96,7 +98,7 @@ Follow a round, check required data and open the training tabs.
 
 | Wide | Phone |
 | --- | --- |
-| <a href="docs/screenshots/training-1440.png"><img src="docs/screenshots/training-1440.png" width="560" alt="Training at 1440 pixels"></a> | <a href="docs/screenshots/training-390.png"><img src="docs/screenshots/training-390.png" width="156" alt="Training at 390 pixels"></a> |
+| <a href="docs/screenshots/training-1440.png"><img src="docs/screenshots/top/training-1440.png" width="560" alt="Training at 1440 pixels"></a> | <a href="docs/screenshots/training-390.png"><img src="docs/screenshots/top/training-390.png" width="156" alt="Training at 390 pixels"></a> |
 
 ### Settings
 
@@ -104,7 +106,7 @@ Find display preferences, portable settings and phone setup.
 
 | Wide | Phone |
 | --- | --- |
-| <a href="docs/screenshots/dashboard-settings-1440.png"><img src="docs/screenshots/dashboard-settings-1440.png" width="560" alt="Settings at 1440 pixels"></a> | <a href="docs/screenshots/dashboard-settings-390.png"><img src="docs/screenshots/dashboard-settings-390.png" width="156" alt="Settings at 390 pixels"></a> |
+| <a href="docs/screenshots/dashboard-settings-1440.png"><img src="docs/screenshots/top/dashboard-settings-1440.png" width="560" alt="Settings at 1440 pixels"></a> | <a href="docs/screenshots/dashboard-settings-390.png"><img src="docs/screenshots/top/dashboard-settings-390.png" width="156" alt="Settings at 390 pixels"></a> |
 
 ### First setup
 
@@ -112,7 +114,7 @@ Set up public data, Demo, an OKX key for Live and optional phone access.
 
 | Wide | Phone |
 | --- | --- |
-| <a href="docs/screenshots/first-setup-1440.png"><img src="docs/screenshots/first-setup-1440.png" width="560" alt="First setup at 1440 pixels"></a> | <a href="docs/screenshots/first-setup-390.png"><img src="docs/screenshots/first-setup-390.png" width="156" alt="First setup at 390 pixels"></a> |
+| <a href="docs/screenshots/first-setup-1440.png"><img src="docs/screenshots/top/first-setup-1440.png" width="560" alt="First setup at 1440 pixels"></a> | <a href="docs/screenshots/first-setup-390.png"><img src="docs/screenshots/top/first-setup-390.png" width="156" alt="First setup at 390 pixels"></a> |
 
 ### Phone PIN
 

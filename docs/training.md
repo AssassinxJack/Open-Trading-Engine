@@ -25,6 +25,8 @@ Code. [Dashboard controls](../dashboard/training.html), [round scheduler](../eng
 
 ## Screenshots
 
+Select a picture to see the full page.
+
 ### Live view
 
 | Wide | Phone |
@@ -35,7 +37,7 @@ Code. [Dashboard controls](../dashboard/training.html), [round scheduler](../eng
 
 | Wide | Phone |
 | --- | --- |
-| <a href="screenshots/training-lab-1440.png"><img src="screenshots/training-lab-1440.png" width="560" alt="Lab at 1440 pixels"></a> | <a href="screenshots/training-lab-390.png"><img src="screenshots/training-lab-390.png" width="156" alt="Lab at 390 pixels"></a> |
+| <a href="screenshots/training-lab-1440.png"><img src="screenshots/top/training-lab-1440.png" width="560" alt="Lab at 1440 pixels"></a> | <a href="screenshots/training-lab-390.png"><img src="screenshots/top/training-lab-390.png" width="156" alt="Lab at 390 pixels"></a> |
 
 ### Computers
 

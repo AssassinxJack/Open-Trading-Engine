@@ -14,8 +14,10 @@ Code. [Import checks](../dashboard/strategy_import.py), [library and approval](.
 
 ## Screenshots
 
+Select a picture to see the full page.
+
 ### Import and export
 
 | Wide | Phone |
 | --- | --- |
-| <a href="screenshots/strategy-import-1440.png"><img src="screenshots/strategy-import-1440.png" width="560" alt="Import and export at 1440 pixels"></a> | <a href="screenshots/strategy-import-390.png"><img src="screenshots/strategy-import-390.png" width="156" alt="Import and export at 390 pixels"></a> |
+| <a href="screenshots/strategy-import-1440.png"><img src="screenshots/top/strategy-import-1440.png" width="560" alt="Import and export at 1440 pixels"></a> | <a href="screenshots/strategy-import-390.png"><img src="screenshots/top/strategy-import-390.png" width="156" alt="Import and export at 390 pixels"></a> |
