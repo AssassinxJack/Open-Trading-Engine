@@ -14,13 +14,20 @@ def _serve(root):
 def test_read_only_and_sample(tmp_path):
     srv, base = _serve(tmp_path)
     try:
-        logo = (ROOT / "dashboard/logo.svg").read_bytes()
         for route in ("/", "/trading", "/strategies", "/training", "/settings", "/setup"):
             with urllib.request.urlopen(base + route, timeout=5) as response:
                 page = response.read()
-                assert logo in page, route
+                assert b'<img class="logo" src="/logo.png" alt="">' in page, route
+                assert b'href="/logo-64.png"' in page and b'href="/logo-180.png"' in page
+                if route in ("/", "/training"):
+                    assert b'id="ver">V0.9.465<' in page
                 if route == "/":
                     assert b"Open Trading Engine" in page
+        for route, name in (("/logo.png", "logo.png"), ("/logo-64.png", "logo-64.png"),
+                            ("/favicon.ico", "logo-64.png"), ("/logo-180.png", "logo-180.png")):
+            with urllib.request.urlopen(base + route, timeout=5) as response:
+                assert response.headers.get_content_type() == "image/png"
+                assert response.read() == (ROOT / "dashboard" / name).read_bytes()
         s = json.loads(urllib.request.urlopen(base + "/api/sample").read())
         assert s["sample"] is True and "SAMPLE" in s["sample_label"]
         live = json.loads(urllib.request.urlopen(base + "/api/status").read())   # empty folder, no key

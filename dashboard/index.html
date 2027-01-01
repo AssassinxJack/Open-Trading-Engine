@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<link rel="icon" type="image/png" sizes="64x64" href="/logo-64.png"><link rel="apple-touch-icon" sizes="180x180" href="/logo-180.png">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Open Trading Engine · Dashboard</title>
@@ -957,7 +958,7 @@ html{scrollbar-width:thin}@media(min-width:761px){html{scrollbar-gutter:stable}b
 <body>
 <script>document.body.dataset.page = {"/trading":"trading","/strategies":"strategies"}[location.pathname.replace(/\/$/,"")] || "home";</script>
 <header>
-  <h1><a class="engine-home" href="/" aria-label="Open Trading Engine home"><!--logo-->Open Trading Engine</a><span class="ver" id="ver">Version 1.0.0</span></h1>
+  <h1><a class="engine-home" href="/" aria-label="Open Trading Engine home"><!--logo-->Open Trading Engine</a><span class="ver" id="ver">V0.9.465</span></h1>
   <span class="inst" id="inst">—</span>
   <nav class="desk-menu" aria-label="Main menu"><a href="/">Home</a> <a href="/trading">Trading</a> <a href="/strategies">Strategies</a> <a href="/training">Training</a> <a href="/settings">Settings</a></nav>
   <a id="to-controls" class="btn" href="/trading">Start and Stop</a>
@@ -2466,7 +2467,7 @@ function showVersion(v){
   const el = $('ver');
   el.hidden = false;
   const reported = Number.isSafeInteger(v?.build) && v.build > 0;
-  const text = reported ? `V0.9.${v.build}` : 'Version 1.0.0';
+  const text = reported ? `V0.9.${v.build}` : 'V0.9.465';
   const old = reported && Array.isArray(v.old) ? v.old.filter(name => typeof name === 'string') : [];
   const detail = !reported ? 'Open Trading Engine release.'
     : old.length ? `Older code still running: ${old.join(', ')}.` : 'Installed Engine build.';

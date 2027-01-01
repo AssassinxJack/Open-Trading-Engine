@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="dashboard/logo.svg" width="96" height="96" alt="Open Trading Engine logo">
+<img src="dashboard/logo.png" width="96" alt="Open Trading Engine logo">
 
 # Open Trading Engine
 
@@ -134,5 +134,5 @@ Not at the moment. It is made for 64-bit Windows.
 ## Good to know
 
 - **Risk.** This is software, not financial advice. Trading with real money can lose all of it. Start in Demo.
-- **Version 1.0.0.** Live trading has not been tried with a real account in this public version. The exam currently reports a result without naming a winning model, so a model on Live is your own choice and not a sign that it passed. The engine was designed with knowledge of December 2025 through November 2026, so an exam on those months is no proof.
+- **Version 0.9.465.** Live trading has not been tried with a real account in this public version. The exam currently reports a result without naming a winning model, so a model on Live is your own choice and not a sign that it passed. The engine was designed with knowledge of December 2025 through November 2026, so an exam on those months is no proof.
 - **License.** [AGPL-3.0](LICENSE), without warranty. If you share a changed version, or offer one over a network, share its source under the same license. See also the [third-party notices](THIRD-PARTY.md).

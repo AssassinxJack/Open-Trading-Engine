@@ -63,7 +63,7 @@ The engine was made for the futures of OKX Europe. Trading in the other regions 
 
 ## Update or uninstall
 
-Version 1.0.0 is the first release. A future release will include update instructions. The setup accepts only a new or empty folder.
+The current version is 0.9.465. A future release will include update instructions. The setup accepts only a new or empty folder.
 
 To remove the shortcuts and Windows app entry, use **Uninstall** or Windows **Installed apps**. The engine folder, settings, OKX key and data stay on disk. To delete that folder yourself, stop Live, check at OKX that no position or order is open, then close the engine before deleting the folder shown by the uninstaller.
 

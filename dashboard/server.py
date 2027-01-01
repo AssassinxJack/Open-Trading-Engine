@@ -907,8 +907,7 @@ class _PreparedJson:
 
 
 def _with_logo(page: bytes) -> bytes:
-    logo = (HTML.parent / "logo.svg").read_bytes()
-    return page.replace(b"<!--logo-->", logo, 1)
+    return page.replace(b"<!--logo-->", b'<img class="logo" src="/logo.png" alt="">', 1)
 
 
 @lru_cache(maxsize=8)
@@ -2138,6 +2137,9 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(409, {"message": OTHER_COPY}) if self.headers.get("X-Desk-Copy") else self._send(409, OTHER_COPY.encode(), "text/plain; charset=utf-8")
         q = self.path.split("?", 1)[1] if "?" in self.path else ""
         env = "live" if "env=live" in q else "demo" if "env=demo" in q else self.env
+        if path in ("/favicon.ico", "/logo-64.png", "/logo-180.png", "/logo.png"):
+            name = "logo-64.png" if path == "/favicon.ico" else path[1:]
+            return self._send(200, (HTML.parent / name).read_bytes(), "image/png")
         if path in ("/", "/sample", "/index.html", "/trading", "/strategies"):   # one file, one page of the menu each
             body = _page_bytes(HTML, self.token if self._local() else "")
             return self._send(200, body, "text/html; charset=utf-8")
