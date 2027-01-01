@@ -8,5 +8,5 @@ This Windows project replays market history, trains strategy models and runs a l
 - `engine/demo/fill_sim.py` defines starter and measured costs. `installer/` holds the Windows setup files and `.github/workflows/setup.yml` builds the release installer.
 - Follow [manual setup](docs/install.md#manual-setup) with 64-bit Python 3.13 and the local `.venv`. Start with `dashboard_server.py --env demo --no-control` using that Python. Use an unused loopback port and empty local data for verification.
 - Run the closest test with `.\.venv\Scripts\python.exe -m pytest -q path\to\test.py` from the repository. Use synthetic data. See [Contributing](CONTRIBUTING.md).
-- Read the matching [guide](README.md#start-here) and the existing call path before changing code. Test behavior changes in Demo before considering Live.
+- Read the matching [guide](README.md#documentation) and the existing call path before changing code. Test behavior changes in Demo before considering Live.
 - Touch stops, limits, leverage, sizes, order code or keys only on the user's explicit instruction. Never read or share real credentials, PINs, account records or private logs. Leave Live controls to the user.

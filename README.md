@@ -1,136 +1,116 @@
+<div align="center">
+
 # Open Trading Engine
 
-A Windows engine for cryptocurrency strategies, replaying market history, training a model and following trades in a local dashboard. Demo is paper trading and needs no exchange key. Live stays off until you start it yourself.
+### The open source crypto trading bot that tests an idea before it trades it
 
-[Download for Windows](https://github.com/AssassinxJack/Open-Trading-Engine/releases/latest). The installer is unsigned. Check its SHA-256 hash before running it.
+Train a machine learning model on years of crypto market history, count the costs of every trade, and follow the result with paper money. All on your own Windows PC.
 
-This is not financial advice. Real trading can lose all your money. The software comes with no warranty.
+[![Latest release](https://img.shields.io/github/v/release/AssassinxJack/Open-Trading-Engine?label=release&color=2ea043)](https://github.com/AssassinxJack/Open-Trading-Engine/releases/latest)
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-1f6feb)](LICENSE)
+![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-1f6feb)
+![Python 3.13](https://img.shields.io/badge/Python-3.13-1f6feb)
 
-<a href="docs/screenshots/home-1440.png"><img src="docs/screenshots/home-1440.png" width="920" alt="Full Open Trading Engine Home dashboard on first start"></a>
+**[Download for Windows](https://github.com/AssassinxJack/Open-Trading-Engine/releases/latest)** &nbsp;·&nbsp; [Installation guide](docs/install.md) &nbsp;·&nbsp; [Documentation](#documentation) &nbsp;·&nbsp; [Questions](#questions)
 
-```text
-Market data → strategy signals → sizing and risk checks → Demo
-    └─ historical replay → model training → twelve-month exam
-```
+<a href="docs/screenshots/engine-map.png"><img src="docs/screenshots/engine-map.png" width="100%" alt="Open Trading Engine dashboard: market data, strategies and trading costs flow into the LightGBM model, then through safety limits to paper trading and live trading"></a>
 
-## Start here
+<sub>The engine map on the Home page, shown with the built-in sample data.</sub>
 
-Use 64-bit Windows and a drive with room for market data. Follow the [Windows installer or manual setup](docs/install.md). A first training round can finish using public history and assumed costs. The engine starts with an empty history and no models.
+</div>
+
+## Why Open Trading Engine
+
+Most trading bots show you a beautiful backtest. Then fees, spread and slippage eat the profit.
+
+Open Trading Engine is built around that problem. It counts trading costs in training, in the exam and in paper trading. It locks the starting model before a twelve-month exam, reports earlier attempts on the same months, and uses statistical checks that make it harder for a lucky result to pass as skill.
+
+## Features
+
+| | |
+| --- | --- |
+| **54 built-in strategies** | Breakout, trend, momentum, mean reversion, funding rate and more. Switch them on or off, copy them and tune their filters. |
+| **Machine learning** | A LightGBM model scores the signals for each coin and can also say no. A second one scans for entries when no strategy fires. |
+| **Backtesting with costs** | Fees, spread, slippage and funding are counted per coin. Estimates fill in until your own measurements exist. A Rust replay handles the heavy calculations. |
+| **More than price charts** | Funding, open interest, ETF flows, gold, the dollar, interest rates, VIX, news and large Bitcoin transfers, from about twenty free public sources. |
+| **Paper trading** | Demo follows real market prices with play money. No exchange account and no API key. |
+| **Safety limits** | Position limits sit outside the model, and the model cannot change them. |
+| **Live trading on OKX** | Optional and off by default. Only you can start it, from your own PC. |
+| **Runs on your own PC** | The core needs no cloud account. Claude as a strategy researcher is optional, off by default and uses your own subscription. View the dashboard on your phone with a PIN. |
+
+<a href="docs/screenshots/strategy-library.png"><img src="docs/screenshots/strategy-library.png" width="100%" alt="Crypto trading strategy library with breakout, trend, EMA cross, squeeze, funding and momentum strategies"></a>
+
+<div align="center"><sub>The strategy library. Every strategy has its own switch for training.</sub></div>
+
+## How it works
+
+1. **Collect.** One button downloads public market history from 2020 onwards.
+2. **Test.** The engine replays every chosen strategy on that history, after costs.
+3. **Train.** The model learns from the winning trades and the losing ones.
+4. **Examine.** The starting model is locked and tested on twelve separate months, next to a version that refits every month with only what was known at the time.
+5. **Follow.** Every finished training gets its own paper account, so you can watch it on today's market.
+
+## Quick start
+
+1. [Download the installer](https://github.com/AssassinxJack/Open-Trading-Engine/releases/latest) and [check the file](docs/install.md#1-download-and-check-the-file).
+2. Choose an empty folder. Python and everything else is set up for you, without administrator rights.
+3. Open the dashboard, press **Get market history** and let the first training run.
+
+You need an Intel or AMD PC with 64-bit Windows 10 (version 1809 or later) or Windows 11, and a disk with at least 115 GB free for the full market history. Prefer to work from the source? Follow the [manual setup](docs/install.md#manual-setup).
+
+## Documentation
 
 | Guide | What you can do |
 | --- | --- |
-| [Install, start, update and remove](docs/install.md) | Check and run the Windows installer, or set up Python by hand. |
+| [Installation](docs/install.md) | Install, start and remove the engine. |
 | [Strategies](docs/strategies.md) | Copy, import, edit and export strategies. |
-| [Models and training settings](docs/models.md) | Inspect model inputs and choose what the next round tests. |
-| [Historical data](docs/history.md) | Fetch starter data or validate your own files. |
-| [Live market inputs](docs/live-inputs.md) | Find each feed and test and save a supported source link. |
-| [Downloads](docs/downloads.md) | Verify, update or download data and check disk space. |
-| [OKX connection](docs/okx.md) | Set up credentials locally if you choose to use Live or the older OKX Demo bot. |
-| [Demo, training and the exam](docs/training.md) | Follow a round and find its paper account. |
-| [Workers](docs/workers.md) | Training runs on this PC. Help from other PCs is not part of this version. |
-| [Dashboard controls](docs/dashboard.md) | Find buttons, settings, phone access and optional sharing by page. |
+| [Training, exam and Demo](docs/training.md) | Follow a training round and open its paper account. |
+| [Models and settings](docs/models.md) | See what the model reads and choose what the next round tests. |
+| [Historical data](docs/history.md) and [downloads](docs/downloads.md) | Get market history or use your own files. |
+| [Live market inputs](docs/live-inputs.md) | See each data source, test it or replace it. |
+| [OKX connection](docs/okx.md) | Connect an exchange account, if you choose to. |
+| [Dashboard](docs/dashboard.md) | Find every button, phone access and sharing. |
+| [Workers](docs/workers.md) | What runs on this PC and what does not. |
 
-This build defers naming a champion. Every finished training still gets its own Demo account. The engine's design used knowledge of December 2025 through November 2026. An exam on those months is no proof.
+## Change it with AI
 
-## Free to use, and please share back
+You do not have to be a programmer. Open the folder in an AI coding tool, ask it to read [AGENTS.md](AGENTS.md), and copy one of these prompts.
 
-Open Trading Engine is free and open source under [AGPL-3.0](LICENSE). If you share a changed version, make its source available under the same license. If you offer a changed version over a network, offer its source under the same license to the people who use it.
-
-If you choose to share, press **Share what worked** in Settings or open the [settings issue form](https://github.com/AssassinxJack/Open-Trading-Engine/issues/new?template=share-settings.yml). Share which settings worked and which did not so other users and the maintainer can learn. Leave out keys, balances and order numbers.
-
-Report bugs with the [bug issue form](https://github.com/AssassinxJack/Open-Trading-Engine/issues/new?template=bug.yml). See the [contribution guide](CONTRIBUTING.md) to send a change.
-
-## Edit it with any AI
-
-Open the repository folder in an AI coding tool and ask it to read [AGENTS.md](AGENTS.md). For a chat that cannot open folders, provide that file, the relevant guide above, the source files named in it and one related test. For a bug, add the steps and a short error with private details removed. Never paste API keys, your local settings file, PINs, account details or private logs into an AI. Try changes in Demo first.
-
-| Task | Prompt to copy |
+| Goal | Prompt |
 | --- | --- |
 | Install | “Read AGENTS.md and docs/install.md. Set up this Windows PC and open the read-only dashboard. Leave Live off and ask before any public data download.” |
-| Understand | “Read this file and the matching guide. Explain what calls it, what it reads and writes, and where errors go.” |
 | Add a strategy | “Read docs/strategies.md. Add my rule using the existing strategy catalog and dispatch, with a small synthetic-bar test.” |
-| Change a setting | “Read the setting's guide. Find where it is saved and used, and whether it applies now, after a restart or at the next round. Change only the setting I name.” |
-| Add a source | “Read docs/live-inputs.md and docs/history.md. Add this public source using the existing reader and storage format. Track when each value became available and use a local test fixture.” |
+| Add a data source | “Read docs/live-inputs.md and docs/history.md. Add this public source using the existing reader and storage format. Track when each value became available and use a local test fixture.” |
 | Fix a bug | “Trace these steps and this error. Make the smallest fix and run the test closest to it.” |
-| Send a change | “Read CONTRIBUTING.md. Check the diff for private files, run the focused tests and open a GitHub pull request from my branch.” |
 
-## Screenshots
+Never paste API keys, PINs, account details or private logs into an AI.
 
-A fresh local setup at 1440 and 390 pixels.
+## Questions
 
-Select a picture to see the full page.
+**Is it really free?**
+Yes. The full source code is here under AGPL-3.0, with no paid version. Two extras depend on other services: Coinalyze data needs its own key, and the Claude researcher needs a Claude subscription.
 
-### Home
+**Do I need an exchange account?**
+No. Market history, training and paper trading work without an account or an API key. An OKX key is needed only for live trading.
 
-Follow the engine map and see which parts are ready.
+**Which coins and markets does it trade?**
+Crypto futures on OKX, made for OKX Europe. It learns from public Binance futures history.
 
-| Wide | Phone |
-| --- | --- |
-| <a href="docs/screenshots/home-1440.png"><img src="docs/screenshots/top/home-1440.png" width="560" alt="Home at 1440 pixels"></a> | <a href="docs/screenshots/home-390.png"><img src="docs/screenshots/top/home-390.png" width="156" alt="Home at 390 pixels"></a> |
+**Will it make money?**
+Nobody can promise that, and this release comes without a model that has proven a profit. The engine helps you find out whether an idea survives costs before you risk anything.
 
-### Market Data
+**Does it work on a Mac or Linux?**
+Not at the moment. It is made for 64-bit Windows.
 
-Open the Market Data panel on Home to check feeds and available history.
+## Contribute
 
-| Wide | Phone |
-| --- | --- |
-| <a href="docs/screenshots/market-data-1440.png"><img src="docs/screenshots/top/market-data-1440.png" width="560" alt="Market Data at 1440 pixels"></a> | <a href="docs/screenshots/market-data-390.png"><img src="docs/screenshots/top/market-data-390.png" width="156" alt="Market Data at 390 pixels"></a> |
+- **Like the project?** Give it a star, so other people can find it.
+- **Found settings that work, or that don't?** Use **Share what worked** in Settings or the [settings form](https://github.com/AssassinxJack/Open-Trading-Engine/issues/new?template=share-settings.yml). Leave out keys, balances and order numbers.
+- **Found a bug?** Fill in the [bug form](https://github.com/AssassinxJack/Open-Trading-Engine/issues/new?template=bug.yml).
+- **Want to change the code?** Read [Contributing](CONTRIBUTING.md). Report a security problem [privately](SECURITY.md).
 
-### Trading
+## Good to know
 
-Demo starts with play money.
-
-| Wide | Phone |
-| --- | --- |
-| <a href="docs/screenshots/trading-1440.png"><img src="docs/screenshots/top/trading-1440.png" width="560" alt="Trading at 1440 pixels"></a> | <a href="docs/screenshots/trading-390.png"><img src="docs/screenshots/top/trading-390.png" width="156" alt="Trading at 390 pixels"></a> |
-
-### Strategies
-
-Browse the strategy library and open the import tools.
-
-| Wide | Phone |
-| --- | --- |
-| <a href="docs/screenshots/strategies-1440.png"><img src="docs/screenshots/top/strategies-1440.png" width="560" alt="Strategies at 1440 pixels"></a> | <a href="docs/screenshots/strategies-390.png"><img src="docs/screenshots/top/strategies-390.png" width="156" alt="Strategies at 390 pixels"></a> |
-
-### Training
-
-Follow a round, check required data and open the training tabs.
-
-| Wide | Phone |
-| --- | --- |
-| <a href="docs/screenshots/training-1440.png"><img src="docs/screenshots/top/training-1440.png" width="560" alt="Training at 1440 pixels"></a> | <a href="docs/screenshots/training-390.png"><img src="docs/screenshots/top/training-390.png" width="156" alt="Training at 390 pixels"></a> |
-
-### Settings
-
-Find display preferences, portable settings and phone setup.
-
-| Wide | Phone |
-| --- | --- |
-| <a href="docs/screenshots/dashboard-settings-1440.png"><img src="docs/screenshots/top/dashboard-settings-1440.png" width="560" alt="Settings at 1440 pixels"></a> | <a href="docs/screenshots/dashboard-settings-390.png"><img src="docs/screenshots/top/dashboard-settings-390.png" width="156" alt="Settings at 390 pixels"></a> |
-
-### First setup
-
-Set up public data, Demo, an OKX key for Live and optional phone access.
-
-| Wide | Phone |
-| --- | --- |
-| <a href="docs/screenshots/first-setup-1440.png"><img src="docs/screenshots/top/first-setup-1440.png" width="560" alt="First setup at 1440 pixels"></a> | <a href="docs/screenshots/first-setup-390.png"><img src="docs/screenshots/top/first-setup-390.png" width="156" alt="First setup at 390 pixels"></a> |
-
-### Phone PIN
-
-With phone access on, another device sees only the PIN page. Enter the PIN to view the dashboard for 15 minutes, including Live status and positions. Only this PC can start, stop or change Live or see a key.
-
-<a href="docs/screenshots/phone-unlock-390.png"><img src="docs/screenshots/phone-unlock-390.png" width="156" alt="Phone PIN page at 390 pixels"></a>
-
-See the guides for [Home and Settings panels](docs/dashboard.md#screenshots), [old data](docs/downloads.md#screenshots), [strategy import](docs/strategies.md#screenshots), [training tabs](docs/training.md#screenshots) and the [empty OKX key form](docs/okx.md#screenshots).
-
-## Project files
-
-| Folder | Contents |
-| --- | --- |
-| `engine/` | Strategies, market inputs, risk, paper trading, training and Rust replay |
-| `dashboard/` | Dashboard pages, controls and HTTP server |
-| `tools/`, `workers/`, `scripts/`, `installer/` | Local commands, worker code, Windows launchers and installer |
-| `tests/` | Offline tests and synthetic fixtures |
-
-See [Contributing](CONTRIBUTING.md) to test and send a change, [Security](SECURITY.md) for private vulnerability reports, and [LICENSE](LICENSE) and [third-party notices](THIRD-PARTY.md) for licensing.
+- **Risk.** This is software, not financial advice. Trading with real money can lose all of it. Start in Demo.
+- **Version 1.0.0.** Live trading has not been tried with a real account in this public version. The exam currently reports a result without naming a winning model, so a model on Live is your own choice and not a sign that it passed. The engine was designed with knowledge of December 2025 through November 2026, so an exam on those months is no proof.
+- **License.** [AGPL-3.0](LICENSE), without warranty. If you share a changed version, or offer one over a network, share its source under the same license. See also the [third-party notices](THIRD-PARTY.md).
