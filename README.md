@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="dashboard/logo.svg" width="96" height="96" alt="Open Trading Engine logo">
+
 # Open Trading Engine
 
 ### The open source crypto trading bot that tests an idea before it trades it
@@ -36,6 +38,7 @@ Open Trading Engine is built around that problem. It counts trading costs in tra
 | **Paper trading** | Demo follows real market prices with play money. No exchange account and no API key. |
 | **Safety limits** | Position limits sit outside the model, and the model cannot change them. |
 | **Live trading on OKX** | Optional and off by default. Only you can start it, from your own PC. |
+| **Windows tray icon** | See what is running and control Demo from the icon beside the clock. [More about the tray](#always-within-reach-in-the-windows-tray) |
 | **Runs on your own PC** | The core needs no cloud account. Claude as a strategy researcher is optional, off by default and uses your own subscription. View the dashboard on your phone with a PIN. |
 
 <a href="docs/screenshots/strategy-library.png"><img src="docs/screenshots/strategy-library.png" width="100%" alt="Crypto trading strategy library with breakout, trend, EMA cross, squeeze, funding and momentum strategies"></a>
@@ -57,6 +60,25 @@ Open Trading Engine is built around that problem. It counts trading costs in tra
 3. Open the dashboard, press **Get market history** and let the first training run.
 
 You need an Intel or AMD PC with 64-bit Windows 10 (version 1809 or later) or Windows 11, and a disk with at least 115 GB free for the full market history. Prefer to work from the source? Follow the [manual setup](docs/install.md#manual-setup).
+
+## Always within reach in the Windows tray
+
+Start the engine and its icon appears beside the Windows clock. No extra window stays open. Hover over the icon to see whether training is running and, while the dashboard responds, Live, Demo and the liquidation collector.
+
+| The dot | What it means |
+| --- | --- |
+| Amber | The dashboard does not respond, or Live, Demo or the collector is stopping. |
+| Green | Otherwise: Live is running. |
+| Grey | Otherwise: Live is off. |
+
+Click the icon with the right mouse button to:
+
+- open the dashboard, First setup or the log
+- start, stop or restart Demo and the liquidation collector
+- start or restart the dashboard, or stop it when no training runs
+- stop Live, with a second click to confirm
+
+The tray can never start Live. It opens the dashboard, where you type LIVE yourself.
 
 ## Documentation
 
